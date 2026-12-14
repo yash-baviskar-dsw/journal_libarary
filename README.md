@@ -22,11 +22,11 @@ The **Build JournalKit Wheel** workflow is started manually from the Actions tab
 
 ## Pull request checks and build
 
-`.github/workflows/ci-test.yaml` listens for PR open, ready-for-review, reopen, and push (`synchronize`) events. Jobs are skipped while the PR is a draft. When a draft PR is marked ready, Bandit, Pylint, Gitleaks, and TruffleHog run; the reusable Docker build runs only when all four pass. Each passing PR build uploads its wheel and source archive to that Actions run's artifacts, with the version derived from the tested merge commit.
+`.github/workflows/ci-test.yaml` listens for PR open, ready-for-review, reopen, and push (`synchronize`) events. Jobs are skipped while the PR is a draft. When a draft PR is marked ready, Bandit, Pylint, Gitleaks, TruffleHog, and pip-audit run. pip-audit is report-only and does not gate the PR wheel build. The reusable Docker build runs when the Bandit/Pylint, Gitleaks, and TruffleHog jobs pass. Each passing PR build uploads its wheel and source archive to that Actions run's artifacts, with the version derived from the tested merge commit.
 
-Configuration is kept at the repository root: `.bandit` controls Bandit exclusions/rules, `pyproject.toml` controls Pylint, `.gitleaks.toml` extends Gitleaks defaults and allows generated output paths, `.trufflehog-exclude-paths.txt` lists TruffleHog path exclusions, and `requirements-ci.txt` pins Bandit and Pylint versions.
+Configuration is kept at the repository root: `.bandit` controls Bandit exclusions/rules, `pyproject.toml` controls Pylint, `.gitleaks.toml` extends Gitleaks defaults and allows generated output paths, `.trufflehog-exclude-paths.txt` lists TruffleHog path exclusions, and `requirements-ci.txt` pins Bandit, Pylint, and pip-audit versions. pip-audit currently scans this CI dependency file. JournalKit declares no runtime dependencies yet; once runtime dependencies are defined for the real library, point the audit job at its lock or requirements file instead.
 
-To block merges when checks fail, configure a branch protection rule or ruleset for the target branch and require the three test checks (**Bandit and Pylint**, **Gitleaks**, **TruffleHog**). You can also require **Build PR wheel** if artifact creation must succeed before merge. Draft PR events can appear as skipped workflow runs; no scanner or build runs until the PR is ready.
+To block merges when checks fail, configure a branch protection rule or ruleset for the target branch and require the three gating test checks (**Bandit and Pylint**, **Gitleaks**, **TruffleHog**). Do not require **pip-audit (report only)** while it is informational. You can also require **Build PR wheel** if artifact creation must succeed before merge. Draft PR events can appear as skipped workflow runs; no scanner or build runs until the PR is ready.
 
 ## Local usage after installing the wheel
 
