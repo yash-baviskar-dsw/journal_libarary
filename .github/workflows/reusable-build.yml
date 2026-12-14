@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out the selected commit
-        uses: actions/checkout@v4
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           ref: ${{ github.sha }}
 
@@ -40,7 +40,7 @@ jobs:
             "journalkit-wheel:${{ steps.version.outputs.short_sha }}"
 
       - name: Upload wheel and source archive
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: journalkit-dist-${{ steps.version.outputs.short_sha }}
           path: ci-artifacts/*
