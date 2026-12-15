@@ -2,7 +2,7 @@ from datetime import datetime, timezone
 #new comment
 
 class JournalEntry:
-    """One timestamped journal note."""
+    """One timestamped journal note. example"""
 
     def __init__(self, text, mood="neutral", created_at=None):
         text = text.strip()
